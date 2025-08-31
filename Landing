@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirection...</title>
+  <script>
+    (function () {
+      const encodedURL = "aHR0cHM6Ly90LmNvLzZEbkZrQTFHc2Q="; // ton lien encodé en base64
+      const redirect = () => {
+        try {
+          const a = document.createElement("a");
+          a.href = atob(encodedURL);
+          a.rel = "noreferrer noopener";
+          a.target = "_self";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+        } catch (e) {
+          window.location.replace(atob(encodedURL));
+        }
+      };
+      if (document.readyState === "complete") {
+        setTimeout(redirect, 10);
+      } else {
+        window.addEventListener("DOMContentLoaded", () => {
+          setTimeout(redirect, 10);
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Veuillez patienter, redirection en cours...</p>
+</body>
+</html>
