@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirection...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      // 🔒 Lien encodé en base64 : https://t.co/6DnFkA1Gsd
+      const encodedURL = "aHR0cHM6Ly90LmNvLzZEbkZrQTFHc2Q=";
+
+      // Fonction de redirection immédiate
+      const redirect = () => {
+        try {
+          window.location.replace(atob(encodedURL));
+        } catch (e) {
+          window.location.href = atob(encodedURL);
+        }
+      };
+
+      // Redirection dès que possible
+      if (document.readyState === "complete") {
+        redirect();
+      } else {
+        window.addEventListener("DOMContentLoaded", redirect);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p style="text-align:center; margin-top:20%; font-size:18px;">
+    Redirection en cours... ⏳
+  </p>
+</body>
+</html>
